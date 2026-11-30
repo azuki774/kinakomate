@@ -35,6 +35,8 @@ RUN set -eux; \
 # application and the PostgreSQL clients with their required libraries.
 FROM gcr.io/distroless/base-debian13:nonroot AS runtime
 
+LABEL org.opencontainers.image.source="https://github.com/azuki774/kinakomate"
+
 COPY --from=build /out/kinakomate /usr/bin/kinakomate
 COPY --from=postgres-client /staging/usr/bin/pg_dump /usr/bin/pg_dump
 COPY --from=postgres-client /staging/usr/bin/psql /usr/bin/psql
