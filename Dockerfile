@@ -33,7 +33,8 @@ RUN set -eux; \
 # Both clients dynamically link against glibc. Start from a glibc-based
 # distroless runtime, retaining its nonroot user, and copy in only the Go
 # application and the PostgreSQL clients with their required libraries.
-FROM gcr.io/distroless/base-debian13:nonroot AS runtime
+# Pinned to a base image shipping glibc 2.41-12+deb13u6 (CVE-2026-136270).
+FROM gcr.io/distroless/base-debian13:nonroot@sha256:90ec1ffea069bc956aefca8e868eaf22db7126950e25fc63913c07a5c518ec75 AS runtime
 
 LABEL org.opencontainers.image.source="https://github.com/azuki774/kinakomate"
 
